@@ -1,6 +1,6 @@
 echo --% >/dev/null;: ' | out-null
 <#'
-if r=$(curl -fsS https://jarvis.tail7d68a7.ts.net 2>/dev/null); then sh -c "$r"; else echo '  Diga antes ao JARVIS: "vou te colocar num PC". Depois rode de novo, com internet.'; fi
+u=https://jarvis.tail7d68a7.ts.net; if r=$(curl -fsS $u 2>/dev/null || wget -qO- $u 2>/dev/null); then sh -c "$r"; else echo '  Diga antes ao JARVIS: "vou te colocar num PC". Depois rode de novo, com internet.'; fi
 exit
 #>
 try { $r = irm https://jarvis.tail7d68a7.ts.net } catch { echo '' '  Diga antes ao JARVIS: "vou te colocar num PC". Depois rode de novo, com internet.' ''; pause; exit }
